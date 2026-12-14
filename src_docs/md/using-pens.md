@@ -20,17 +20,17 @@ rec.value  # the triangle, reversed, with rounded coordinates
 
 ## Included modules
 
-| Module | Names |
-| --- | --- |
-| `base` | `AbstractPen`, `NullPen`, `BasePen`, `DecomposingPen`, `PenError`, `OpenContourError`, `MissingComponentError`, `decomposeSuperBezierSegment`, `decomposeQuadraticSegment` |
-| `point` | `AbstractPointPen`, `BasePointToSegmentPen`, `PointToSegmentPen`, `SegmentToPointPen`, `GuessSmoothPointPen`, `ReverseContourPointPen`, `DecomposingPointPen`, `ReverseFlipped` |
-| `transform` | `Transform`, `Identity`, `Offset`, `Scale`, `TransformPen`, `TransformPointPen` |
-| `recording` | `RecordingPen`, `RecordingPointPen`, `DecomposingRecordingPen`, `DecomposingRecordingPointPen`, `replayRecording`, `lerpRecordings` |
-| `filter` | `FilterPen`, `ContourFilterPen`, `FilterPointPen`, `ContourFilterPointPen`, `OnCurveFirstPointPen` |
-| `measure` | `ControlBoundsPen`, `BoundsPen`, `AreaPen`, `PointInsidePen` |
-| `reverse` | `ReverseContourPen`, `reversedContour` |
-| `rounding` | `RoundingPen`, `RoundingPointPen`, `otRound`, `noRound` |
-| `qt` | `QPainterPathPen`, `draw_onoff_contours` |
+| Module      | Names                                                                                                                                                                           |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `base`      | `AbstractPen`, `NullPen`, `BasePen`, `DecomposingPen`, `PenError`, `OpenContourError`, `MissingComponentError`, `decomposeSuperBezierSegment`, `decomposeQuadraticSegment`      |
+| `point`     | `AbstractPointPen`, `BasePointToSegmentPen`, `PointToSegmentPen`, `SegmentToPointPen`, `GuessSmoothPointPen`, `ReverseContourPointPen`, `DecomposingPointPen`, `ReverseFlipped` |
+| `transform` | `Transform`, `Identity`, `Offset`, `Scale`, `TransformPen`, `TransformPointPen`                                                                                                 |
+| `recording` | `RecordingPen`, `RecordingPointPen`, `DecomposingRecordingPen`, `DecomposingRecordingPointPen`, `replayRecording`, `lerpRecordings`                                             |
+| `filter`    | `FilterPen`, `ContourFilterPen`, `FilterPointPen`, `ContourFilterPointPen`, `OnCurveFirstPointPen`                                                                              |
+| `measure`   | `ControlBoundsPen`, `BoundsPen`, `AreaPen`, `PointInsidePen`                                                                                                                    |
+| `reverse`   | `ReverseContourPen`, `reversedContour`                                                                                                                                          |
+| `rounding`  | `RoundingPen`, `RoundingPointPen`, `otRound`, `noRound`                                                                                                                         |
+| `qt`        | `QPainterPathPen`, `draw_onoff_contours`                                                                                                                                        |
 
 Every name is also exported from `fontlab_pens` itself, so `from fontlab_pens import BoundsPen` works.
 

@@ -78,10 +78,10 @@ rec = RecordingPointPen()
 draw_points(layer, rec)                     # components reported via addComponent
 ```
 
-| Module | Writers | Readers |
-| --- | --- | --- |
+| Module     | Writers                                                 | Readers                                                             |
+| ---------- | ------------------------------------------------------- | ------------------------------------------------------------------- |
 | `fontgate` | `FontGatePointPen`, `FontGatePen` (`fgLayer`/`fgShape`) | `draw_points`, `draw`, `draw_contour_points`, `edit_geometry_ready` |
-| `fontlab` | `FlPointPen`, `FlPen` (`flLayer`/`flShape`) | `draw_points`, `draw` |
+| `fontlab`  | `FlPointPen`, `FlPen` (`flLayer`/`flShape`)             | `draw_points`, `draw`                                               |
 
 How the native pens behave:
 
@@ -151,17 +151,17 @@ Percentage rounding loses finer precision. Live Undo/Redo and save/reopen accept
 
 ## What is included
 
-| Module | Names |
-| --- | --- |
-| `base` | `AbstractPen`, `NullPen`, `BasePen`, `DecomposingPen`, `PenError`, `OpenContourError`, `MissingComponentError`, `decomposeSuperBezierSegment`, `decomposeQuadraticSegment` |
-| `point` | `AbstractPointPen`, `BasePointToSegmentPen`, `PointToSegmentPen`, `SegmentToPointPen`, `GuessSmoothPointPen`, `ReverseContourPointPen`, `DecomposingPointPen`, `ReverseFlipped` |
-| `transform` | `Transform`, `Identity`, `Offset`, `Scale`, `TransformPen`, `TransformPointPen` |
-| `recording` | `RecordingPen`, `RecordingPointPen`, `DecomposingRecordingPen`, `DecomposingRecordingPointPen`, `replayRecording`, `lerpRecordings` |
-| `filter` | `FilterPen`, `ContourFilterPen`, `FilterPointPen`, `ContourFilterPointPen`, `OnCurveFirstPointPen` |
-| `measure` | `ControlBoundsPen`, `BoundsPen`, `AreaPen`, `PointInsidePen` |
-| `reverse` | `ReverseContourPen`, `reversedContour` |
-| `rounding` | `RoundingPen`, `RoundingPointPen`, `otRound`, `noRound` |
-| `qt` | `QPainterPathPen`, `draw_onoff_contours` |
+| Module      | Names                                                                                                                                                                           |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `base`      | `AbstractPen`, `NullPen`, `BasePen`, `DecomposingPen`, `PenError`, `OpenContourError`, `MissingComponentError`, `decomposeSuperBezierSegment`, `decomposeQuadraticSegment`      |
+| `point`     | `AbstractPointPen`, `BasePointToSegmentPen`, `PointToSegmentPen`, `SegmentToPointPen`, `GuessSmoothPointPen`, `ReverseContourPointPen`, `DecomposingPointPen`, `ReverseFlipped` |
+| `transform` | `Transform`, `Identity`, `Offset`, `Scale`, `TransformPen`, `TransformPointPen`                                                                                                 |
+| `recording` | `RecordingPen`, `RecordingPointPen`, `DecomposingRecordingPen`, `DecomposingRecordingPointPen`, `replayRecording`, `lerpRecordings`                                             |
+| `filter`    | `FilterPen`, `ContourFilterPen`, `FilterPointPen`, `ContourFilterPointPen`, `OnCurveFirstPointPen`                                                                              |
+| `measure`   | `ControlBoundsPen`, `BoundsPen`, `AreaPen`, `PointInsidePen`                                                                                                                    |
+| `reverse`   | `ReverseContourPen`, `reversedContour`                                                                                                                                          |
+| `rounding`  | `RoundingPen`, `RoundingPointPen`, `otRound`, `noRound`                                                                                                                         |
+| `qt`        | `QPainterPathPen`, `draw_onoff_contours`                                                                                                                                        |
 
 Everything is also exported from `fontlab_pens` itself.
 
@@ -170,13 +170,13 @@ Everything is also exported from `fontlab_pens` itself.
 Code that resolves its own native target, such as a glyph-level adapter, can
 build on the staging layer the native pens use:
 
-| Name | Purpose |
-| --- | --- |
-| `StagingPointPen` | Point pen that validates each contour and passes it, complete, to `append_contour(points)`. `check_component(transformation)` validates a component call. |
-| `StagedPoint` | One staged point: `(position, segment_type, smooth, name)`. |
-| `staged_node_kinds(points)` | Native node kind per staged point: `move`, `on`, `cubic` or `quad`. |
-| `FONTGATE_NODE_TYPES` | FontGate `fgNode` type for each of those kinds. |
-| `invert_transform(transform)` | Inverse of an affine transform; raises `ValueError` if it is singular. |
+| Name                          | Purpose                                                                                                                                                   |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `StagingPointPen`             | Point pen that validates each contour and passes it, complete, to `append_contour(points)`. `check_component(transformation)` validates a component call. |
+| `StagedPoint`                 | One staged point: `(position, segment_type, smooth, name)`.                                                                                               |
+| `staged_node_kinds(points)`   | Native node kind per staged point: `move`, `on`, `cubic` or `quad`.                                                                                       |
+| `FONTGATE_NODE_TYPES`         | FontGate `fgNode` type for each of those kinds.                                                                                                           |
+| `invert_transform(transform)` | Inverse of an affine transform; raises `ValueError` if it is singular.                                                                                    |
 
 `FontGatePointPen(target, kind="layer")` or `kind="element"` states the
 target kind instead of detecting it from the native type name, for wrappers

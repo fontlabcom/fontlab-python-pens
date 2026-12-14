@@ -21,10 +21,10 @@ rec = RecordingPointPen()
 draw_points(layer, rec)                     # components arrive via addComponent
 ```
 
-| Module | Writers | Readers |
-| --- | --- | --- |
+| Module     | Writers                                                 | Readers                                                             |
+| ---------- | ------------------------------------------------------- | ------------------------------------------------------------------- |
 | `fontgate` | `FontGatePointPen`, `FontGatePen` (`fgLayer`/`fgShape`) | `draw_points`, `draw`, `draw_contour_points`, `edit_geometry_ready` |
-| `fontlab` | `FlPointPen`, `FlPen` (`flLayer`/`flShape`) | `draw_points`, `draw` |
+| `fontlab`  | `FlPointPen`, `FlPen` (`flLayer`/`flShape`)             | `draw_points`, `draw`                                               |
 
 ## How writing works
 
@@ -58,13 +58,13 @@ layer.addShape(fly.fl.flShape(fg_shape))
 
 Code that resolves its own native target can build on the staging layer the native pens use.
 
-| Name | Purpose |
-| --- | --- |
-| `StagingPointPen` | Validates each contour and passes it, complete, to `append_contour(points)`. `check_component(transformation)` validates a component call. |
-| `StagedPoint` | One staged point: `(position, segment_type, smooth, name)`. |
-| `staged_node_kinds(points)` | Native node kind per staged point: `move`, `on`, `cubic` or `quad`. |
-| `FONTGATE_NODE_TYPES` | FontGate `fgNode` type for each kind. |
-| `invert_transform(transform)` | Inverse of an affine transform; raises `ValueError` if singular. |
+| Name                          | Purpose                                                                                                                                    |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `StagingPointPen`             | Validates each contour and passes it, complete, to `append_contour(points)`. `check_component(transformation)` validates a component call. |
+| `StagedPoint`                 | One staged point: `(position, segment_type, smooth, name)`.                                                                                |
+| `staged_node_kinds(points)`   | Native node kind per staged point: `move`, `on`, `cubic` or `quad`.                                                                        |
+| `FONTGATE_NODE_TYPES`         | FontGate `fgNode` type for each kind.                                                                                                      |
+| `invert_transform(transform)` | Inverse of an affine transform; raises `ValueError` if singular.                                                                           |
 
 `FontGatePointPen(target, kind="layer")` or `kind="element"` states the target kind instead of detecting it from the native type name, for wrappers and test doubles.
 

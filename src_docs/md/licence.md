@@ -23,30 +23,30 @@ Material Design icons retain the Pictogrammers notice and Apache 2.0 icon terms 
 
 The site loads FontLab’s menu and footer from i.fontlab.com, fonts from Adobe Fonts and Google Fonts, PhotoSwipe from jsDelivr, and Fly CSS and JavaScript from fontlab.dev.
 
-| Component / retained terms | Version | Exact full notice or upstream README licence section |
-| --- | --- | --- |
-| fly-january | 0.4.0 or later (remote theme assets) | [Apache 2.0 licence](assets/LICENSE) |
-| clipboard | 2.0.11 | [LICENSE.txt](assets/current-frontend/clipboard/LICENSE.txt) |
-| tiny-emitter | 2.1.0 | [LICENSE.txt](assets/current-frontend/tiny-emitter/LICENSE.txt) |
-| escape-html | 1.0.3 | [LICENSE.txt](assets/current-frontend/escape-html/LICENSE.txt) |
-| focus-visible | 5.2.1 | [LICENSE.md.txt](assets/current-frontend/focus-visible/LICENSE.md.txt) |
-| rxjs | 7.8.2 | [LICENSE.txt.txt](assets/current-frontend/rxjs/LICENSE.txt.txt) |
-| tslib | 2.7.0 | [LICENSE.txt.txt](assets/current-frontend/tslib/LICENSE.txt.txt); [CopyrightNotice.txt.txt](assets/current-frontend/tslib/CopyrightNotice.txt.txt) |
-| lunr | 2.3.9 | [LICENSE.txt](assets/current-frontend/lunr/LICENSE.txt) |
-| material-design-color | 2.3.2 | [LICENSE.txt](assets/current-frontend/material-design-color/LICENSE.txt) |
-| @mdi/svg | 7.4.47 | [LICENSE.txt](assets/current-frontend/@mdi-svg/LICENSE.txt) |
-| @fortawesome/fontawesome-free | 7.1.0 | [LICENSE.txt.txt](assets/current-frontend/@fortawesome-fontawesome-free/LICENSE.txt.txt) |
-| @primer/octicons | 19.25.0 | [LICENSE.txt](assets/current-frontend/@primer-octicons/LICENSE.txt) |
-| lucide-static | 1.11.0 | [LICENSE.txt](assets/current-frontend/lucide-static/LICENSE.txt) |
-| select | 1.1.2 | [readme.md.txt](assets/current-frontend/select/readme.md.txt) |
-| good-listener | 1.2.2 | [readme.md.txt](assets/current-frontend/good-listener/readme.md.txt) |
-| delegate | 3.2.0 | [readme.md.txt](assets/current-frontend/delegate/readme.md.txt) |
-| MaterialX10.1.8 | retained terms | [materialx-10.1.8-LICENSE.txt](assets/current-frontend/retained/materialx-10.1.8-LICENSE.txt) |
-| Retained corresponding terms | retained terms | [apache-2.0.txt.txt](assets/current-frontend/retained/apache-2.0.txt.txt) |
-| Retained corresponding terms | retained terms | [cc-by-4.0.txt.txt](assets/current-frontend/retained/cc-by-4.0.txt.txt) |
-| Retained corresponding terms | retained terms | [w3c-focus-visible.txt.txt](assets/current-frontend/retained/w3c-focus-visible.txt.txt) |
-| Retained corresponding terms | retained terms | [mit-basecoat-css.txt.txt](assets/current-frontend/retained/mit-basecoat-css.txt.txt) |
-| Retained corresponding terms | retained terms | [mit-daisyui.txt.txt](assets/current-frontend/retained/mit-daisyui.txt.txt) |
-| Retained corresponding terms | retained terms | [mit-tailwindcss.txt.txt](assets/current-frontend/retained/mit-tailwindcss.txt.txt) |
-| Retained corresponding terms | retained terms | [ofl-roboto.txt.txt](assets/current-frontend/retained/ofl-roboto.txt.txt) |
-| Retained corresponding terms | retained terms | [ofl-robotomono.txt.txt](assets/current-frontend/retained/ofl-robotomono.txt.txt) |
+| Component / retained terms    | Version                              | Exact full notice or upstream README licence section                                                                                               |
+| ----------------------------- | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| fly-january                   | 0.4.0 or later (remote theme assets) | [Apache 2.0 licence](assets/LICENSE)                                                                                                               |
+| clipboard                     | 2.0.11                               | [LICENSE.txt](assets/current-frontend/clipboard/LICENSE.txt)                                                                                       |
+| tiny-emitter                  | 2.1.0                                | [LICENSE.txt](assets/current-frontend/tiny-emitter/LICENSE.txt)                                                                                    |
+| escape-html                   | 1.0.3                                | [LICENSE.txt](assets/current-frontend/escape-html/LICENSE.txt)                                                                                     |
+| focus-visible                 | 5.2.1                                | [LICENSE.md.txt](assets/current-frontend/focus-visible/LICENSE.md.txt)                                                                             |
+| rxjs                          | 7.8.2                                | [LICENSE.txt.txt](assets/current-frontend/rxjs/LICENSE.txt.txt)                                                                                    |
+| tslib                         | 2.7.0                                | [LICENSE.txt.txt](assets/current-frontend/tslib/LICENSE.txt.txt); [CopyrightNotice.txt.txt](assets/current-frontend/tslib/CopyrightNotice.txt.txt) |
+| lunr                          | 2.3.9                                | [LICENSE.txt](assets/current-frontend/lunr/LICENSE.txt)                                                                                            |
+| material-design-color         | 2.3.2                                | [LICENSE.txt](assets/current-frontend/material-design-color/LICENSE.txt)                                                                           |
+| @mdi/svg                      | 7.4.47                               | [LICENSE.txt](assets/current-frontend/@mdi-svg/LICENSE.txt)                                                                                        |
+| @fortawesome/fontawesome-free | 7.1.0                                | [LICENSE.txt.txt](assets/current-frontend/@fortawesome-fontawesome-free/LICENSE.txt.txt)                                                           |
+| @primer/octicons              | 19.25.0                              | [LICENSE.txt](assets/current-frontend/@primer-octicons/LICENSE.txt)                                                                                |
+| lucide-static                 | 1.11.0                               | [LICENSE.txt](assets/current-frontend/lucide-static/LICENSE.txt)                                                                                   |
+| select                        | 1.1.2                                | [readme.md.txt](assets/current-frontend/select/readme.md.txt)                                                                                      |
+| good-listener                 | 1.2.2                                | [readme.md.txt](assets/current-frontend/good-listener/readme.md.txt)                                                                               |
+| delegate                      | 3.2.0                                | [readme.md.txt](assets/current-frontend/delegate/readme.md.txt)                                                                                    |
+| MaterialX10.1.8               | retained terms                       | [materialx-10.1.8-LICENSE.txt](assets/current-frontend/retained/materialx-10.1.8-LICENSE.txt)                                                      |
+| Retained corresponding terms  | retained terms                       | [apache-2.0.txt.txt](assets/current-frontend/retained/apache-2.0.txt.txt)                                                                          |
+| Retained corresponding terms  | retained terms                       | [cc-by-4.0.txt.txt](assets/current-frontend/retained/cc-by-4.0.txt.txt)                                                                            |
+| Retained corresponding terms  | retained terms                       | [w3c-focus-visible.txt.txt](assets/current-frontend/retained/w3c-focus-visible.txt.txt)                                                            |
+| Retained corresponding terms  | retained terms                       | [mit-basecoat-css.txt.txt](assets/current-frontend/retained/mit-basecoat-css.txt.txt)                                                              |
+| Retained corresponding terms  | retained terms                       | [mit-daisyui.txt.txt](assets/current-frontend/retained/mit-daisyui.txt.txt)                                                                        |
+| Retained corresponding terms  | retained terms                       | [mit-tailwindcss.txt.txt](assets/current-frontend/retained/mit-tailwindcss.txt.txt)                                                                |
+| Retained corresponding terms  | retained terms                       | [ofl-roboto.txt.txt](assets/current-frontend/retained/ofl-roboto.txt.txt)                                                                          |
+| Retained corresponding terms  | retained terms                       | [ofl-robotomono.txt.txt](assets/current-frontend/retained/ofl-robotomono.txt.txt)                                                                  |

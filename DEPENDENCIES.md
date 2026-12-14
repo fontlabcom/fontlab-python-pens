@@ -6,8 +6,6 @@ this_file: DEPENDENCIES.md
 
 Only conditional installer requirements use `packaging==26.3` in an external uv-managed Python environment. FontLab itself imports only the standard library; no permanent project dependency was added. An unavailable helper fails before sibling execution.
 
-
-
 # Dependencies
 
 ## Runtime
@@ -26,11 +24,11 @@ tests supply a Fly namespace double pointing at the real Pens modules.
 
 ## Test only
 
-| Package | Why |
-| --- | --- |
-| `pytest` | Test runner. |
-| `pytest-cov` | Enforces the 80% coverage gate. |
-| `fontTools` | Parity oracle. The tests compare our recordings, bounds and areas with the fontTools pens of the same name, and use `floatToFixedToFloat` in one ported rounding test. `src/` imports it only optionally: when it is installed, `PenError` subclasses its `PenError`. |
+| Package      | Why                                                                                                                                                                                                                                                                   |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pytest`     | Test runner.                                                                                                                                                                                                                                                          |
+| `pytest-cov` | Enforces the 80% coverage gate.                                                                                                                                                                                                                                       |
+| `fontTools`  | Parity oracle. The tests compare our recordings, bounds and areas with the fontTools pens of the same name, and use `floatToFixedToFloat` in one ported rounding test. `src/` imports it only optionally: when it is installed, `PenError` subclasses its `PenError`. |
 
 `fontPens` and `ufoLib2` are not used. `test.sh` installs the test packages unpinned through `uv run --with`.
 

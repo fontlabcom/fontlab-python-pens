@@ -9,8 +9,8 @@ FontLab Pens needs Python 3.11 or later and has no runtime dependencies.
 ## Into FontLab 9
 
 1. Download or clone [fontlab-python-pens](https://github.com/fontlabcom/fontlab-python-pens).
-2. Open `install.vfpy` in FontLab 9: double-click it or drop it onto the FontLab window.
-3. Restart FontLab.
+1. Open `install.vfpy` in FontLab 9: double-click it or drop it onto the FontLab window.
+1. Restart FontLab.
 
 `install.vfpy` is a short stub that hands the work to [FontLab Instamix](https://fontlabcom.github.io/fontlab-python-instamix/). If Instamix is missing, the stub installs it from PyPI first. Instamix then installs the package into FontLab's own `site-packages` and records it under the extension id `com.fontlab.pens`.
 

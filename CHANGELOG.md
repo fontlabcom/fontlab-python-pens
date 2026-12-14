@@ -9,7 +9,6 @@ conflict preflight support, selects compatible local wheels and reports complete
 work before an installation failure. Exact reviewed-template byte parity and import-sentinel/wheel-order smoke checks pass. Existing focused installer tests pass (exit 0, 0.63 seconds).
 Consumer integration, released archives and native execution remain separate checks.
 
-
 ## Unreleased
 
 - The documentation now uses fly-january 0.4.0 or later (remote theme assets).
@@ -48,8 +47,7 @@ Consumer integration, released archives and native execution remain separate che
 
 ## 2026-11-17 — Smart-corner defaults API and native follow-up checks (issue 253, task 4)
 
-- New `smart_corner_parameters(font)` and `set_smart_corner_parameters(font, *,
-  curvature=None, inktrap_len=None)` read and set `flPackage.smartCornerParameters`
+- New `smart_corner_parameters(font)` and `set_smart_corner_parameters(font, *, curvature=None, inktrap_len=None)` read and set `flPackage.smartCornerParameters`
   (curvature and ink-trap length). The setter validates finite values before any
   write, writes one dict and returns the values read back. Hosts without
   `inktrap_len` raise `UnsupportedStroke` (fl#8628).
@@ -110,7 +108,6 @@ provider, readiness harness, test, package build or native operation ran.
 Consumer execution, owner recovery and delivery remain held. Required broad
 cohort/suite, release, installed and Windows/native gates remain open.
 
-
 ## Unreleased
 
 - Documentation website at https://code.fontlab.com/fontlab-python-pens/, initially built
@@ -134,8 +131,6 @@ Copied the reviewed shared installer exactly: dependency constraints and managed
 
 Focused checks: 7 passed in 0.55s. This qualifies the local source candidate only. Independent review, combined-main/full delivery gates, genuine release/downloads, installed provider closure and admitted FontLab/native workflows remain separate. No owner-folder installation or native operation ran.
 
-
-
 ## 2026-11-15 — Shared installer source and archive input
 
 - Use the reviewed shared installer that preserves declared dependency constraints, protects managed origins and refuses unverifiable no-uv installations; keep Pens-specific metadata and zero library runtime dependencies.
@@ -155,7 +150,6 @@ Focused checks: 7 passed in 0.55s. This qualifies the local source candidate onl
 - Ordinary external installation is qualified; installed FontLab/native acceptance remains unproved under D43. Consumer setup still requires separately installing matching Fly >=1.3 in the same interpreter. Provider source installers do not automatically supply or enforce this prerequisite; no reverse mandatory Fly dependency is claimed.
 
 # Changelog
-
 
 ## 2026-11-13 — Issue 255 Fly script source migration
 
@@ -253,7 +247,6 @@ Focused checks: 7 passed in 0.55s. This qualifies the local source candidate onl
 
 - The seven inherited subprocess failures were environmental: the test interpreter must install this checkout (the recipe's `--with-editable`). Full suite via the workspace recipe: 718 passed. README documents the requirement; no production or test changes.
 
-
 ## 1.0.8 (2026-11-16)
 
 - `FontGatePointPen` and `FontGatePen` now work as context managers, like
@@ -268,15 +261,19 @@ Focused checks: 7 passed in 0.55s. This qualifies the local source candidate onl
 - Add eight short `Scripts/Pen Basics` examples modelled on the RoboFab pen
   how-tos: drawing, printing, counting, measuring, recording, filtering and
   flattening on the current glyph. All eight ran in FontLab 9 on a test font.
+
 - Add immutable stroke/cap styles, Proteus variant conversion, QPen application,
   capability-gated full strokes/expansion, staged multi-layer stroke plans and
   recording compatibility checks. Unsupported legacy-host fields fail before
   shape mutation; plans resolve and prepare targets before live commits.
+
 - Replace detached report demos with current-glyph Recording, Transform and
   Measurements scripts; add a Stroke Plan demo using QPen-compatible defaults.
   Drawing scripts enroll history and notify once; Measurements prints to Output.
+
 - Add fake-host tests for variants, validation, both capability paths, mutation
   refusal, history/failure handling, compatibility and every demo entry point.
+
 - Writes `join` as an integer and both caps explicitly when `penParameters`
   exists, because FontLab misreads join names
   ([fl#8630](https://github.com/Fontlab/fl/issues/8630)). Applies native
@@ -284,10 +281,13 @@ Focused checks: 7 passed in 0.55s. This qualifies the local source candidate onl
   `expand_stroke` raises `PenError` when FontLab reports a failed expansion.
   Legacy hosts compare scaled values. The Stroke Plan demo refuses a non-master
   active layer, and the Transform demo counts contours by their closing operation.
+
 - Update `install.vfpy` to the shared workspace installer.
+
 - Offline Python 3.11 gate after merging with main: 846 tests pass, 95.64%
   overall coverage and 100% for the stroke module; broad Ruff is clean. An independent review found two high-severity and
   three medium-severity issues, all fixed here.
+
 - FontLab 9 native check (owned in-memory glyph, no document touched):
   `apply_stroke` turned a NoPen shape into a solid 33-unit round-join stroke with
   miter limit 5, and refused `contrast` without changing the shape. `apply_plan`
@@ -295,6 +295,7 @@ Focused checks: 7 passed in 0.55s. This qualifies the local source candidate onl
   contour and left `Regular` unchanged. This build has no `penParameters` or
   `expandStroke`; those paths are covered only by fakes until Fontlab/Proteus#13
   ships.
+
 - FontLab 9 open-font check: `CurrentGlyph()` returns a FontGate glyph, so
   every script now wraps it with `flGlyph(CurrentGlyph(), CurrentFont())`.
   All eight Pen Basics scripts ran on Lslash in `Lato3Upr2Ma.vfj`; Bounds and

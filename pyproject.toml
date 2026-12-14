@@ -23,7 +23,19 @@ fallback_version = "0.1.0"
 [tool.hatch.build.targets.wheel]
 packages = ["src/fontlab_pens"]
 [tool.hatch.build.targets.sdist]
-only-include = ["install.vfpy", "Scripts", "src", "tests", "pyproject.toml", "README.md", "LICENSE", "NOTICE", "CHANGELOG.md", "DEPENDENCIES.md", "test.sh"]
+only-include = [
+  "install.vfpy",
+  "Scripts",
+  "src",
+  "tests",
+  "pyproject.toml",
+  "README.md",
+  "LICENSE",
+  "NOTICE",
+  "CHANGELOG.md",
+  "DEPENDENCIES.md",
+  "test.sh",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
