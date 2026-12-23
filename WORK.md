@@ -10,8 +10,11 @@ It records `./test.sh` passing before the fix (903 tests, 95.37% coverage) and
 after it (906 tests, 95.38%), a passing Ruff check and all 36 documentation
 tests passing after a strict build in a temporary copy.
 
+The pre-push gate runs this repository's tests and lint check.
 The edited Markdown still needs a strict build. The installed and native
-checks, light-theme review and release and site publication checks remain open.
+checks, light-theme review and 1.0.21 delivery checks remain open. Check the
+published site against the released source. Issue 123 stays paused and D43
+native admission still applies.
 
 ## 2026-11-24
 

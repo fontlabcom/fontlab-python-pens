@@ -71,10 +71,9 @@ CHANGELOG, retaining every unrelated entry and placing new progress first. Keep
 TODO flat and unchecked, update PLAN to remaining work, and continue the next
 authorized task. Owner pauses remain in force. Unverified native, SDK, UI, history, artifact, adoption and
 publication checks stay open. The workspace root remains non-Git. Preserve
-excluded repositories, recovery, licences and private data; this workflow does
-not authorize FontLab installation or native operations, resume Issue 123, or
-lift private Pages holds. Native upstream fixes use reviewed PRs to the
-cause-appropriate Proteus, FontGate or pyfontgate repository.
+excluded repositories, recovery, licences and private data. This workflow does
+not authorize FontLab installation or native operations. Issue 123 stays paused.
+Send reviewed native fixes to Proteus, FontGate or pyfontgate, depending on the cause.
 
 ## Isolated successors
 

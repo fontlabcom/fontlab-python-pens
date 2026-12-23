@@ -4,6 +4,8 @@ this_file: CHANGELOG.md
 
 ## 1.0.21 — 2026-12-23
 
+- The installer now updates Instamix to 1.0.21 or later, which never deletes the user’s own links or folders.
+
 ### 2026-12-23 — Smart-corner defaults
 
 - Check both defaults after writes and report failed restores. Added three regression cases, updated the guides and removed the unused private script and tracked installer cache.

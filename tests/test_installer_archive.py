@@ -23,7 +23,7 @@ def canonical_stub() -> bytes | None:
 
 
 STUB_HEADER = b"#FLM: Install into FontLab with fontlab-instamix\n"
-STUB_SHA256 = "3b8428286c2e76ff20db208b7bf498cb6a34c9e68aa5d6828d9e4c034ec5ad18"
+STUB_SHA256 = "b41b3ac537bdf84287b00d81f207b07d10fd32827e9211125ea559693ca09f2a"
 REVERSE_DNS = re.compile(
     r"^[a-z][a-z0-9-]*(\.[a-z0-9][a-z0-9-]*)+$"
 )  # instamix manifest.ID_PATTERN

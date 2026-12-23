@@ -12,7 +12,7 @@ FontLab's `fontgate`, `fontlab` and `PythonQt` modules lazily.
 ## Installer only
 
 `install.vfpy` uses FontLab Instamix. It checks for the required provider APIs
-and uses 1.0.13 as the minimum final version for ordinary installed releases
+and uses 1.0.21 as the minimum final version for ordinary installed releases
 and local wheels. Pens declares no conditional installer requirements.
 
 ## Scripts only

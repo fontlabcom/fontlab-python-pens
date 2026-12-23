@@ -6,7 +6,7 @@ this_file: README.md
 
 Draw, measure, transform and reverse outlines in FontLab 9.1 or later without installing fontTools. FontLab Pens implements selected fontTools Pen and PointPen APIs with no runtime dependencies.
 
-[Documentation](https://fontlabcom.github.io/fontlab-python-pens/)
+[Documentation](https://code.fontlab.com/fontlab-python-pens/)
 
 Parity tests compare recordings for the supported APIs against fontTools.
 The native pens for FontGate and `fontlab` layers import their modules lazily,

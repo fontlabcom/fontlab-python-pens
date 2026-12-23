@@ -5,10 +5,10 @@ this_file: TODO.md
 - [ ] Issue 271 — Confirm the independent installer review and Pens pre-push hook result for `5e187c3`.
 - [ ] After approval, test macOS and Windows installs, provider versions, false-marker sibling staging, Scripts, Extensions and preservation of user files.
 - [ ] Issue 254 (owner) — Run the App installer, restart FontLab and check Pens ≥1.0.0 and the `FONTGATE_NODE_TYPES` export.
-- [ ] When authorized, verify 1.0.21 main-branch CI, GitHub release artifacts and PyPI publication.
+- [ ] Verify 1.0.21 main-branch CI, GitHub release artifacts and PyPI publication.
 - [ ] After owner approval, verify the Fly 0.2.1 stylesheet hashes against the locked wheel and retained provenance.
 - [ ] Check the current remote theme in a browser with the light color scheme.
-- [ ] When authorized, rebuild the edited Markdown, run the documentation suite and verify the published site against the released source.
+- [ ] Rebuild the edited Markdown, run the documentation suite and check the published site against the released source. [Documentation](https://code.fontlab.com/fontlab-python-pens/)
 - [ ] Compare both readers against native data for every master and element, including transforms and components.
 - [ ] Use both point pens to create and append to elements on every master. Compare geometry immediately and after reopening.
 - [ ] Check Undo and Redo after notified writes across glyphs. Check unrelated glyphs for changed geometry or timestamps.

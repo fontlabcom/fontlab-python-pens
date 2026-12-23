@@ -8,19 +8,19 @@ this_file: PLAN.md
 
 Keep the library dependency-free. Import `fontgate`, `fontlab` and `PythonQt` lazily. Match fontTools pen semantics and use fontTools as a test oracle. Native pens take a layer or an element. Recognise native types by name and avoid probing or formatting objects. Retain the MIT and BSD-3 notices for ports. Do not copy FontLab C++ or Python implementation bodies.
 
-Prioritise the next reproduced reader, writer or Scripts defect. Fix the affected Pens and Fly/App/Glyport paths together and run focused geometry and package checks. Fontport, Glyport and the App keep their path-editable Pens sources. Keep required delivery hooks, serialized native admission, owner recovery, the Issue 123 pause and private Pages hold.
+Prioritise the next reproduced reader, writer or Scripts defect. Fix the affected Pens and Fly/App/Glyport paths together and run focused geometry and package checks. Fontport, Glyport and the App keep their path-editable Pens sources. Keep required delivery hooks, serialized native admission, owner recovery and the Issue 123 pause.
 
 ## Installer and release
 
 - **Issue 271.** Confirm the independent installer review and the Pens pre-push hook result for released revision `5e187c3`.
 - **Installed cohort.** After admission, verify the released installer on macOS and Windows. Check provider versions, false-marker sibling staging, Script/Extension installation and owner-file preservation across the consumer cohort.
 - **Issue 254 (owner).** Run the App installer (App revision `5cac0d6` or later). After the owner restarts FontLab, confirm the installed Pens satisfies the App floor of 1.0.0 and exports `FONTGATE_NODE_TYPES`.
-- **1.0.21 delivery.** When authorized, verify the main-branch CI run, GitHub release artifacts and PyPI publication.
+- **1.0.21 delivery.** Verify the main-branch CI run, GitHub release artifacts and PyPI publication via Trusted Publishing in `.github/workflows/release.yml`.
 
 ## Documentation
 
 - After owner approval, reconcile the recorded Fly 0.2.1 stylesheet hashes with the locked wheel and retained provenance. Check the current remote theme in a browser with the light color scheme.
-- When authorized, rebuild the edited Markdown and run the documentation suite. Verify the published site and its generated output against the released source.
+- Rebuild the edited Markdown and run the documentation suite. Check the published site against the released source. [Documentation](https://code.fontlab.com/fontlab-python-pens/)
 
 ## Native Pens and Scripts
 
