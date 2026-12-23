@@ -16,8 +16,9 @@ Record deferred checks and known limits plainly. Do not call untested native, in
 
 Choose the next substantial useful feature or shared fix and carry its affected providers and consumers together. Timebox supporting investigation; once focused checks establish a usable increment, continue functionality work. Queue detailed testing for a later pass with its concrete remaining checks instead of letting test infrastructure displace product delivery.
 
-- **Zero runtime dependencies.** `src/` imports only the standard library and
-  `fontlab_pens`. fontTools, fontPens and ufoLib2 are test-only oracles.
+- **Zero runtime dependencies.** Keep `src/fontlab_pens/` independent of
+  third-party packages. Tests use fontTools as the parity oracle.
+  `base.py` optionally imports its `PenError` for exception compatibility.
 - **User-facing scripts.** `Scripts/` and runnable documentation examples use
   `fly.pens` and `fly.fl` (or other Fly aliases). Install Fly separately for
   scripts; keep library imports under `src/` direct to avoid a dependency cycle.
@@ -39,11 +40,14 @@ Choose the next substantial useful feature or shared fix and carry its affected 
   and never `repr()`/`str()` them: `fgShape.angle/width/calligraphic/cap_type/join_type` recurse forever and crash FontLab.
 - **Upstream:** issues in fontlab/fl; fixes as PRs to Fontlab/pyfontgate,
   Fontlab/FontGate or Fontlab/Proteus.
-- **Tests.** Run `./test.sh` (Python 3.11 via `uv`, 80% coverage gate). New test
+- **Tests.** Run `./test.sh` (Python 3.11 via `uv`, editable checkout,
+  `tests/`, 80% coverage gate). New test
   names follow `test_function_when_condition_then_result` and carry assertion messages.
-- **Documentation.** Configure FontLab chrome for fly-january 0.4.0 or later (remote theme assets) in `src_docs/mkdocs.yml`.
-  Run `sh src_docs/build.sh` in the locked Python 3.13 docs environment to
-  regenerate `docs/`, then run `python -m unittest discover -s tests_docs -v`.
+- **Documentation.** Edit the Markdown in `src_docs/md/`. Configure FontLab
+  chrome with the `fly-january-remote` theme in `src_docs/mkdocs.yml`.
+  In the Python 3.13 environment from `src_docs/requirements.txt`
+  (fly-january 0.4.0), run `sh src_docs/build.sh` to regenerate `docs/`,
+  then run `python -m unittest discover -s tests_docs -v` in the same environment.
 - Python 3.11 syntax, type hints on public signatures, docstrings that say what
   and why, no `print`.
 

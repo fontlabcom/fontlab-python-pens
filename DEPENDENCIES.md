@@ -2,25 +2,24 @@
 this_file: DEPENDENCIES.md
 ---
 
-## Conditional installer requirements
-
-Only conditional installer requirements use `packaging==26.3` in an external uv-managed Python environment. FontLab itself imports only the standard library; no permanent project dependency was added. An unavailable helper fails before sibling execution.
-
 # Dependencies
 
 ## Runtime
 
-None. The package uses only the Python standard library, so it installs into
-FontLab's Python 3.11 without pulling in anything else. The native `fontgate`,
-`fontlab` and `PythonQt` modules (used by later native pens) belong to FontLab
-itself and are imported lazily inside functions.
+None. The package requires Python 3.11 or later. Native operations import
+FontLab's `fontgate`, `fontlab` and `PythonQt` modules lazily.
+
+## Installer only
+
+`install.vfpy` uses FontLab Instamix. It checks for the required provider APIs
+and uses 1.0.13 as the minimum final version for ordinary installed releases
+and local wheels. Pens declares no conditional installer requirements.
 
 ## Scripts only
 
-The user-facing Scripts and README examples require `fontlab-fly` with the
-`fly.pens` alias. Install Fly separately in the script environment; it is not
-a Pens runtime dependency because Fly itself depends on Pens. Host-free script
-tests supply a Fly namespace double pointing at the real Pens modules.
+The user-facing Scripts and README examples use `fontlab-fly>=1.3.0`.
+Install Fly separately in the script environment. Host-free tests supply a Fly
+namespace double pointing at the real Pens modules.
 
 ## Test only
 
@@ -34,5 +33,6 @@ tests supply a Fly namespace double pointing at the real Pens modules.
 
 ## Documentation only
 
-ProperDocs builds the site with fly-january 0.4.0 or later (remote theme assets). The Python 3.13
-docs environment installs its hash-locked packages from `src_docs/requirements.txt`.
+ProperDocs builds the site with the `fly-january-remote` theme. The Python 3.13
+docs environment installs its hash-locked packages from `src_docs/requirements.txt`,
+including fly-january 0.4.0 and packaging 26.3.

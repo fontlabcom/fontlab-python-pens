@@ -6,7 +6,7 @@ this_file: README.md
 
 Draw, measure, transform and reverse outlines in FontLab 9.1 or later without installing fontTools. FontLab Pens implements selected fontTools Pen and PointPen APIs with no runtime dependencies.
 
-Documentation: <https://code.fontlab.com/fontlab-python-pens/>
+[Documentation](https://fontlabcom.github.io/fontlab-python-pens/)
 
 Parity tests compare recordings for the supported APIs against fontTools.
 The native pens for FontGate and `fontlab` layers import their modules lazily,
@@ -14,7 +14,7 @@ so you can also use `fontlab_pens` outside FontLab.
 
 ## Install
 
-Install FontLab Pens from [PyPI](https://pypi.org/project/fontlab-python-pens/) into your Python environment.
+Install FontLab Pens into an activated Python 3.11 or later virtual environment. [PyPI](https://pypi.org/project/fontlab-python-pens/)
 
 ```sh
 uv pip install fontlab-python-pens
@@ -22,18 +22,17 @@ uv pip install fontlab-python-pens
 
 To use it inside FontLab 9.1 or later, open `install.vfpy` from a checkout in FontLab
 (double-click it or drop it onto FontLab), then restart FontLab. The installer uses
-[FontLab Instamix](https://github.com/fontlabcom/fontlab-python-instamix), which it can fetch from PyPI. Instamix
-installs the package into FontLab's own `site-packages` and records the install
-under the extension id `com.fontlab.pens`.
+FontLab Instamix. It reuses a compatible installation or looks for a local
+wheel before downloading from PyPI. Instamix installs Pens into FontLab's
+`site-packages` under the extension ID `com.fontlab.pens`. [FontLab Instamix](https://github.com/fontlabcom/fontlab-python-instamix)
 
-Python 3.11 or later. Runtime dependencies: none.
+Pens has no runtime dependencies.
 
 ## Use
 
-The examples and Scripts require FontLab Fly (`fontlab-fly>=1.3.0`) with its `fly.pens`
-alias for this package and `fly.fl` for the native FontLab API. Install
-Fly 1.3.0 or later as well; older Fly releases without `fly.pens` cannot run
-these examples. The Pens library itself retains zero runtime dependencies.
+Install FontLab Fly (`fontlab-fly>=1.3.0`) in the same environment to run the
+examples and Scripts. They use `fly.pens` for Pens and `fly.fl` for the native
+FontLab API. In Python-only code you can import the pens from `fontlab_pens`.
 
 ```python
 from fly.pens import BoundsPen, RecordingPen, TransformPen
@@ -59,9 +58,11 @@ native pens and readers take a layer or an element. If you pass a glyph, they
 raise `TypeError`. To pick a layer explicitly, use `layer_of(glyph, master)`.
 
 ```python
+from fly import fl
 from fly.pens import FlPointPen, RecordingPointPen, layer_of
 from fly.pens.fontlab import draw_points
 
+glyph = fl.flGlyph(fl.CurrentGlyph(), fl.CurrentFont())
 layer = layer_of(glyph, "Regular")         # an flGlyph's flLayer
 with FlPointPen(layer, notify="Draw") as pen:
     pen.beginPath()
@@ -80,10 +81,11 @@ draw_points(layer, rec)                     # components reported via addCompone
 
 How the native pens behave:
 
-- **Writing to a layer** adds one new element for the pen session. Writing to an
-  element appends contours to that element.
-- **Coordinates** are mapped through the inverse of the target's matrix, so
-  reading the same target returns what you wrote.
+- **Writing contours** to a layer adds one outline element per pen session.
+  Writing to an element appends contours to that element.
+- **Coordinates** are mapped through the inverse target matrix for FontGate
+  layers and elements and through the inverse element transform for FontLab
+  elements. FontLab layer writes use layer coordinates directly.
 - **Identifiers** raise `PenError`, because FontLab stores none.
 - **History is opt-in:** `notify="Draw"` requires an attached `flLayer` and
   initializes the layer and glyph history before writing, then notifies once.
@@ -115,14 +117,17 @@ counts = apply_plan(glyph, plan, source=source)
 `new_stroke(style, drawing, expand=False)` creates a stroked element from points
 alone, and `add_smart_corners(shape, radius)` adds smart corners; both worked live
 in FontLab 9.1.9813. Full strokes and expansion need the native [`penParameters` / `expandStroke`](https://github.com/Fontlab/fl/issues/8626). `apply_stroke` writes the join as an integer, because FontLab misreads join names ([fl#8630](https://github.com/Fontlab/fl/issues/8630)). It also writes both caps explicitly, applies the native parameters before the QPen so a refusal leaves the shape unchanged, and `expand_stroke` raises `PenError` when FontLab reports a failed expansion.
-Variants retain rotation, and FontLab 9.1.9813 keeps it across VFJ save and reopen ([fl#8627](https://github.com/Fontlab/fl/issues/8627); Copy/Paste Style is untested). `smart_corner_parameters(font)` and `set_smart_corner_parameters(font, curvature=..., inktrap_len=...)` read and set the font's smart-corner defaults.
-Percentage rounding loses finer precision. Live Undo/Redo and save/reopen acceptance remain open.
+Variants retain rotation, and FontLab 9.1.9813 keeps it across VFJ save and reopen. Copy/Paste Style still needs a check. [FontLab rotation issue](https://github.com/Fontlab/fl/issues/8627)
+
+`smart_corner_parameters(font)` and `set_smart_corner_parameters(font, curvature=..., inktrap_len=...)` read and set the font's smart-corner defaults. The setter checks both values after writing and reports failed restoration in `PenError`. Percentage rounding loses finer stroke precision. Undo/Redo and save/reopen checks for the released Scripts remain open.
 
 ## FontLab notes
 
 - A native commit can leave partial geometry if a later write or notification
-  fails. The exception propagates and the pen stays spent; repeating the drawing
-  with another pen can duplicate geometry. A drawing-body exception commits nothing.
+  fails. A failed FontLab commit closes the pen. Inspect the layer before
+  retrying, because a new pen can duplicate geometry. An exception in a FontLab pen's
+  drawing block discards staged writes. FontGate writes each contour at
+  `endPath()`, so finished contours remain after an exception.
 - With default `notify=None`, verified layer appends preserve existing raw
   element payloads. Cached `glyph.fgGlyph` snapshots and expanded dependent
   component views may stay stale until native reconstruction. Fresh per-layer
@@ -205,19 +210,21 @@ causes seven subprocess import failures; keep their isolation checks intact.
 
 ### Build the documentation
 
-ProperDocs uses fly-january 0.4.0 or later (remote theme assets) for the FontLab menu and footer. Build the
-site into `docs/` with the same Python 3.13 dependencies as CI.
+ProperDocs builds `src_docs/md/` into `docs/` with the `fly-january-remote`
+theme. Use the same hash-locked Python 3.13 dependencies as CI.
 
 ```sh
 uv venv --python 3.13 .docs-venv
 uv pip install --python .docs-venv/bin/python --require-hashes -r src_docs/requirements.txt
 PATH="$PWD/.docs-venv/bin:$PATH" sh src_docs/build.sh
+.docs-venv/bin/python -m unittest discover -s tests_docs -v
 ```
 
 ### Publish a release
 
-Run `./publish.sh` from the branch you intend to release. It runs `./release.sh`
-to commit pending changes, tag, push and build, then dispatches
+With Git, `uv`, authenticated `gh` and `curl` available, run `./publish.sh`
+from the branch you intend to release. It runs `./release.sh` to commit pending
+changes, tag, push and build, then dispatches
 `.github/workflows/release.yml`. The workflow builds the wheel and source archive
 from the tag, attaches both to the GitHub release and uploads them to PyPI using
 Trusted Publishing. The script waits for the workflow and checks the version on PyPI.
@@ -226,4 +233,4 @@ Trusted Publishing. The script waits for the workflow and checks the version on 
 
 Apache-2.0. Ported fontTools code stays under its MIT notice; see `NOTICE`.
 
-[Scripts demos](Scripts/README.md) edit the open glyph with history; Measurements prints to Output.
+The drawing demos edit the open glyph with history. Outline Measurements prints to Output. [Scripts demos](Scripts/README.md)

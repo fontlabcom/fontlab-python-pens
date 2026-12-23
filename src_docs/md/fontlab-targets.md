@@ -28,8 +28,8 @@ draw_points(layer, rec)                     # components arrive via addComponent
 
 ## How writing works
 
-- **Layer target:** each pen session adds one new element. **Element target:** contours are appended to that element.
-- **Coordinates** are mapped through the inverse of the target's matrix, so reading the same target returns what you wrote.
+- **Contours** share one new outline element in a layer session or append to an existing element. FontGate writes each contour at `endPath()`. FontLab stages contours until the pen closes.
+- **Coordinates** are mapped through the inverse target matrix for FontGate layers and elements and through the inverse element transform for FontLab elements. FontLab layer writes use layer coordinates directly.
 - **Identifiers** raise `PenError`, because FontLab stores none.
 - **History is opt-in.** `notify="Draw"` requires an attached `flLayer`, initializes layer and glyph history before writing, and notifies once. A bare element with `notify` is refused. Nonempty writes to a direct automatic layer are refused, with or without `notify`.
 - **Components:** an `flLayer` gets a live component element. An element target raises `ComponentError`. Every FontGate target raises `ComponentError`, because FontGate components exist at glyph level only.

@@ -4,10 +4,14 @@ this_file: WORK.md
 
 # Current state — 2026-12-23
 
-Three new tests reproduced an altered omitted field and two failed smart-corner
-restores with a simulated host. All pass after the setter fix. `./test.sh` passed
-before (903 tests, 95.37%) and after (906 tests, 95.38%) with a temporary uv
-cache. Ruff passed. Native and installer checks remain open. A strict build in a temporary copy passed all 36 documentation tests.
+Prepared the 1.0.21 release notes and checked the guides against the branch source.
+The branch records three passing smart-corner regressions with a simulated host.
+It records `./test.sh` passing before the fix (903 tests, 95.37% coverage) and
+after it (906 tests, 95.38%), a passing Ruff check and all 36 documentation
+tests passing after a strict build in a temporary copy.
+
+The edited Markdown still needs a strict build. The installed and native
+checks, light-theme review and release and site publication checks remain open.
 
 ## 2026-11-24
 

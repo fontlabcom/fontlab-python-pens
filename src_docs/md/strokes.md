@@ -63,18 +63,19 @@ add_smart_corners(shape, 30, nodes=[nodes[0], nodes[2]])
 ## Smart-corner defaults
 
 Each font stores a smart-corner curvature and ink-trap length. Read them with
-`smart_corner_parameters` and change them with `set_smart_corner_parameters`;
-omitted fields keep their value and the function returns what FontLab stored.
+`smart_corner_parameters` and change them with `set_smart_corner_parameters`.
+The setter keeps omitted values in the request and returns both stored values.
 Pass an `fgFont` such as `fl.CurrentFont()` or an `flPackage`; an `fgFont` is
 wrapped with `fl.flPackage(font)`, which in 9.1.9813 resolves to the same open
 font. `curvature` must be within 0 to 1 and `inktrap_len` must not be negative.
-FontLab itself stores any value, so these bounds are the package's own. Bools and
-non-numbers raise `TypeError`, other bad values `ValueError`, before any write;
-if either stored value differs from the expected value, the setter tries to
+FontLab itself stores any value, so these bounds are the package's own. Booleans
+and non-numbers raise `TypeError`. Non-finite or out-of-range numbers raise
+`ValueError`. Validation happens before any write. If read-back shows that
+either stored value differs from the expected value, the setter tries to
 restore both defaults and raises `PenError`. If the error reports a failed
-restore, read both defaults again before editing further. Both functions take `native=`, the
-`fontlab` module or a namespace with `flPackage`, for wrappers and test doubles;
-it defaults to the FontLab module.
+restore, read both defaults again before editing further. Both functions
+accept `native=` for a wrapper or test double with `flPackage` and default to
+the `fontlab` module.
 
 ```python
 from fly import fl

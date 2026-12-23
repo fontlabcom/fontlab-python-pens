@@ -29,7 +29,7 @@ The examples import through FontLab Fly (`fontlab-fly>=1.3.0`), whose `fly.pens`
 - The fontTools pen families: base, point, transform, recording, filter, measuring, reversing, rounding and Qt painter pens.
 - Native writers and readers that draw into, and read from, a FontLab layer or element.
 - Stroke plans that copy open contours into several layers with different widths.
-- Twelve example Scripts for FontLab's Scripts menu.
+- Thirteen example Scripts for FontLab's Scripts menu.
 
 Parity tests send the same drawings to fontTools and to this package and compare the recordings, bounds and areas.
 

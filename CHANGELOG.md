@@ -2,9 +2,17 @@
 this_file: CHANGELOG.md
 ---
 
-## 2026-12-23 — Smart-corner defaults
+## 1.0.21 — 2026-12-23
+
+### 2026-12-23 — Smart-corner defaults
 
 - Check both defaults after writes and report failed restores. Added three regression cases, updated the guides and removed the unused private script and tracked installer cache.
+- Tested restoration when FontLab changes an omitted field, rejects the restore or stores the wrong value during the restore, using a simulated host.
+
+### Documentation
+
+- Rebuilt the generated site with the remote Fly theme already configured in v1.0.20 (`b9e39c9`).
+- Recorded both Fly 0.2.1 stylesheet hashes and rebuilt the site (`6980704`). The committed stylesheets matched the retained hashes, and the work log recorded 36 passing documentation tests.
 
 ## 2026-11-18 — Issue 271 installer source alignment
 
