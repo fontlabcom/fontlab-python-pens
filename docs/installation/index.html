@@ -358,10 +358,10 @@
     <ul class="md-nav__list" data-md-component="toc">
       
         <li class="md-nav__item">
-  <a href="#into-fontlab-9" class="md-nav__link">
+  <a href="#into-fontlab" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Into FontLab 9
+        Into FontLab
       
     </span>
   </a>
@@ -595,10 +595,10 @@
     <ul class="md-nav__list" data-md-component="toc">
       
         <li class="md-nav__item">
-  <a href="#into-fontlab-9" class="md-nav__link">
+  <a href="#into-fontlab" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Into FontLab 9
+        Into FontLab
       
     </span>
   </a>
@@ -646,20 +646,20 @@
 
 
 <h1 id="installation">Installation</h1>
-<p>FontLab Pens needs Python 3.11 or later and has no runtime dependencies.</p>
-<h2 id="into-fontlab-9">Into FontLab 9</h2>
+<p>Install FontLab Pens in FontLab 9.1 or later to work with native layers and elements. You can also use the pure-Python pens independently with Python 3.11 or later.</p>
+<h2 id="into-fontlab">Into FontLab</h2>
 <ol>
 <li>Download or clone <a href="https://github.com/fontlabcom/fontlab-python-pens">fontlab-python-pens</a>.</li>
-<li>Open <code>install.vfpy</code> in FontLab 9: double-click it or drop it onto the FontLab window.</li>
+<li>Open <code>install.vfpy</code> in FontLab by double-clicking it or dropping it onto the FontLab window.</li>
 <li>Restart FontLab.</li>
 </ol>
-<p><code>install.vfpy</code> is a short stub that hands the work to <a href="https://fontlabcom.github.io/fontlab-python-instamix/">FontLab Instamix</a>. If Instamix is missing, the stub installs it from PyPI first. Instamix then installs the package into FontLab's own <code>site-packages</code> and records it under the extension id <code>com.fontlab.pens</code>.</p>
+<p><code>install.vfpy</code> reuses a compatible FontLab Instamix installation. When it needs to install Instamix, it checks for a local wheel before downloading from PyPI. Instamix installs Pens into FontLab's <code>site-packages</code> and records it under the extension ID <code>com.fontlab.pens</code>. <a href="https://fontlabcom.github.io/fontlab-python-instamix/">FontLab Instamix</a></p>
 <p>The examples and Scripts also need FontLab Fly 1.3.0 or later, which provides the <code>fly.pens</code> and <code>fly.fl</code> aliases. Install Fly separately; older Fly releases without <code>fly.pens</code> cannot run them.</p>
 <h2 id="into-a-python-environment">Into a Python environment</h2>
-<p>Install the release from <a href="https://pypi.org/project/fontlab-python-pens/">PyPI</a>.</p>
+<p>Install the release into an activated Python 3.11 or later virtual environment. <a href="https://pypi.org/project/fontlab-python-pens/">PyPI</a></p>
 <div class="highlight"><pre><span></span><code>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>fontlab-python-pens
 </code></pre></div>
-<p>Outside FontLab the pure-Python pens work fully; the native pens need FontLab's <code>fontgate</code> or <code>fontlab</code> module and raise when you call them without it.</p>
+<p>Outside FontLab you can import and use the pure-Python pens. Native operations need FontLab's <code>fontgate</code>, <code>fontlab</code> or <code>PythonQt</code> module.</p>
 <h2 id="check-the-install">Check the install</h2>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">fontlab_pens</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">fontlab_pens</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>

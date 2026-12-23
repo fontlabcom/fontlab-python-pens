@@ -646,7 +646,7 @@
 
 
 <h1 id="scripts">Scripts</h1>
-<p>The repository's <code>Scripts</code> folder holds twelve examples for FontLab's Scripts menu. They import through FontLab Fly (<code>from fly import fl</code>, <code>from fly.pens import ...</code>), so install <code>fontlab-fly&gt;=1.3.0</code> alongside the package. Copy the subfolders into FontLab's Scripts folder, or install with <code>install.vfpy</code> and add Fly separately.</p>
+<p>The repository's <code>Scripts</code> folder holds thirteen examples for FontLab's Scripts menu. They import through FontLab Fly (<code>from fly import fl</code>, <code>from fly.pens import ...</code>), so install <code>fontlab-fly&gt;=1.3.0</code> alongside the package. Copy the subfolders into FontLab's Scripts folder, or install with <code>install.vfpy</code> and add Fly separately.</p>
 <h2 id="pen-basics">Pen Basics</h2>
 <p>Short, numbered examples in the spirit of the old RoboFab pen how-tos. Each is a few lines of top-level code that works on the current glyph's active layer. Read them in order.</p>
 <table>
@@ -716,7 +716,7 @@
 <tr>
 <td>Outline Measurements Demo</td>
 <td>Reports</td>
-<td>Prints bounds and signed area without changing the font. Empty layers report bounds <code>None</code> and area <code>0</code>.</td>
+<td>Prints bounds, signed area of closed contours and the open-contour count. Empty layers report bounds <code>None</code> and area <code>0</code>.</td>
 </tr>
 <tr>
 <td>New Stroke Demo</td>
@@ -726,13 +726,13 @@
 <tr>
 <td>Stroke Plan Demo</td>
 <td>Contours</td>
-<td>Copies the open contours into every named layer with widths 20, 40, 60, … and round joins. Closed contours are skipped.</td>
+<td>Copies open contours to the other masters with widths 40, 60, … and round joins. Activate a source master with open contours in a glyph with at least two masters.</td>
 </tr>
 </tbody>
 </table>
 <p>Drawing demos append elements, keep existing outlines and enroll one undoable history step for the glyph; the stroke demo updates all target layers in that step. Native errors propagate. If a native write or notification fails, inspect the layer before you rerun, because partial changes may remain. Live FontLab acceptance and Undo verification remain open.</p>
 <h2 id="testing-a-demo-without-fontlab">Testing a demo without FontLab</h2>
-<p>Load a script with <code>runpy.run_path(path)</code> and call its <code>recording_demo(layer)</code>, <code>transform_demo(layer)</code>, <code>measurements_demo(layer)</code>, <code>stroke_plan_demo(glyph, layer)</code> or <code>new_stroke_demo(glyph)</code> function with fake targets and <code>native=...</code>. The script's <code>main()</code> is the only part that touches the live font.</p>
+<p>Load a demo with <code>runpy.run_path(path)</code> and call its <code>recording_demo(layer)</code>, <code>transform_demo(layer)</code>, <code>measurements_demo(layer)</code>, <code>stroke_plan_demo(glyph, layer)</code> or <code>new_stroke_demo(glyph)</code> function with test doubles. The drawing demos accept <code>native=</code>. In FontLab, <code>main()</code> uses the current glyph and font.</p>
 
 
 

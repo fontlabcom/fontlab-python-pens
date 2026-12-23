@@ -622,7 +622,7 @@
 
 
 <h1 id="fontlab-pens">FontLab Pens</h1>
-<p>FontLab Pens brings the fontTools Pen and PointPen protocol to FontLab 9. Code written against <code>fontTools.pens</code> uses the same class names and calls here, and the package has no runtime dependencies. You do not need fontTools inside FontLab to draw, measure, transform or reverse outlines.</p>
+<p>Draw, measure, transform and reverse outlines in FontLab 9.1 or later without installing fontTools. FontLab Pens implements selected fontTools Pen and PointPen APIs with no runtime dependencies.</p>
 <p>The pure-Python pens work anywhere. The native pens for FontGate (<code>fgLayer</code>, <code>fgShape</code>) and FontLab (<code>flLayer</code>, <code>flShape</code>) import the FontLab modules lazily, so <code>import fontlab_pens</code> succeeds outside FontLab too.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">fly.pens</span><span class="w"> </span><span class="kn">import</span> <span class="n">BoundsPen</span><span class="p">,</span> <span class="n">RecordingPen</span><span class="p">,</span> <span class="n">TransformPen</span>
 
@@ -642,12 +642,12 @@
 <li>The fontTools pen families: base, point, transform, recording, filter, measuring, reversing, rounding and Qt painter pens.</li>
 <li>Native writers and readers that draw into, and read from, a FontLab layer or element.</li>
 <li>Stroke plans that copy open contours into several layers with different widths.</li>
-<li>Twelve example Scripts for FontLab's Scripts menu.</li>
+<li>Thirteen example Scripts for FontLab's Scripts menu.</li>
 </ul>
 <p>Parity tests send the same drawings to fontTools and to this package and compare the recordings, bounds and areas.</p>
 <h2 id="documentation-map">Documentation map</h2>
 <ul>
-<li><a href="installation/">Installation</a> — install into FontLab 9 or a Python environment.</li>
+<li><a href="installation/">Installation</a> — install into FontLab or a Python environment.</li>
 <li><a href="using-pens/">Using pens</a> — the pen protocol and the included modules.</li>
 <li><a href="fontlab-targets/">FontLab targets</a> — drawing into and reading from layers and elements.</li>
 <li><a href="strokes/">Strokes</a> — stroke plans and their upstream limits.</li>

@@ -715,17 +715,19 @@ node again by contour and node index:</p>
 </code></pre></div>
 <h2 id="smart-corner-defaults">Smart-corner defaults</h2>
 <p>Each font stores a smart-corner curvature and ink-trap length. Read them with
-<code>smart_corner_parameters</code> and change them with <code>set_smart_corner_parameters</code>;
-omitted fields keep their value and the function returns what FontLab stored.
+<code>smart_corner_parameters</code> and change them with <code>set_smart_corner_parameters</code>.
+The setter keeps omitted values in the request and returns both stored values.
 Pass an <code>fgFont</code> such as <code>fl.CurrentFont()</code> or an <code>flPackage</code>; an <code>fgFont</code> is
 wrapped with <code>fl.flPackage(font)</code>, which in 9.1.9813 resolves to the same open
 font. <code>curvature</code> must be within 0 to 1 and <code>inktrap_len</code> must not be negative.
-FontLab itself stores any value, so these bounds are the package's own. Bools and
-non-numbers raise <code>TypeError</code>, other bad values <code>ValueError</code>, before any write;
-if FontLab stores something other than the request, the previous values are
-written back and <code>PenError</code> is raised. Both functions take <code>native=</code>, the
-<code>fontlab</code> module or a namespace with <code>flPackage</code>, for wrappers and test doubles;
-it defaults to the FontLab module.</p>
+FontLab itself stores any value, so these bounds are the package's own. Booleans
+and non-numbers raise <code>TypeError</code>. Non-finite or out-of-range numbers raise
+<code>ValueError</code>. Validation happens before any write. If read-back shows that
+either stored value differs from the expected value, the setter tries to
+restore both defaults and raises <code>PenError</code>. If the error reports a failed
+restore, read both defaults again before editing further. Both functions
+accept <code>native=</code> for a wrapper or test double with <code>flPackage</code> and default to
+the <code>fontlab</code> module.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">fly</span><span class="w"> </span><span class="kn">import</span> <span class="n">fl</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">fly.pens</span><span class="w"> </span><span class="kn">import</span> <span class="n">set_smart_corner_parameters</span><span class="p">,</span> <span class="n">smart_corner_parameters</span>
 
@@ -747,8 +749,8 @@ corners that already exist keep the values saved with them. Hosts without
 </ul>
 <h2 id="upstream-limits">Upstream limits</h2>
 <ul>
-<li>Cap, proportion, contrast, rotation and remove-overlap controls, and full expansion, need the native <code>penParameters</code> / <code>expandStroke</code> API (<a href="https://github.com/Fontlab/fl/issues/8626">fl#8626</a>). FontLab 9.1.9813 has it; older builds accept thickness, join and miter limit only.</li>
-<li><code>add_smart_corners</code> needs <code>flShape.addSmartCorners</code> / <code>addSmartCorner</code> (present in 9.1.9813; <a href="https://github.com/Fontlab/fl/issues/8628">fl#8628</a>); older builds raise <code>UnsupportedStroke</code>.</li>
+<li>Cap, proportion, contrast, rotation and remove-overlap controls, and full expansion, need the native <code>penParameters</code> / <code>expandStroke</code> API (<a href="https://github.com/Fontlab/fl/issues/8626">fl#8626</a>). Without that API, only thickness, join and miter limit are available.</li>
+<li><code>add_smart_corners</code> needs <code>flShape.addSmartCorners</code> / <code>addSmartCorner</code> (<a href="https://github.com/Fontlab/fl/issues/8628">fl#8628</a>). Missing support raises <code>UnsupportedStroke</code>.</li>
 <li>Nib rotation survives VFJ save and reopen in 9.1.9813 (<a href="https://github.com/Fontlab/fl/issues/8627">fl#8627</a>); Copy/Paste Style is untested.</li>
 <li>Percentage rounding loses finer precision.</li>
 <li>An expanded outline's saved <code>stroke.join</code> can disagree with the live value, so do not rely on join round-trips through VFJ (<a href="https://github.com/Fontlab/fl/issues/8654">fl#8654</a>, <a href="https://github.com/Fontlab/fl/issues/8630">fl#8630</a>).</li>

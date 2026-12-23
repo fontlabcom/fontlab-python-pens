@@ -705,8 +705,8 @@
 </table>
 <h2 id="how-writing-works">How writing works</h2>
 <ul>
-<li><strong>Layer target:</strong> each pen session adds one new element. <strong>Element target:</strong> contours are appended to that element.</li>
-<li><strong>Coordinates</strong> are mapped through the inverse of the target's matrix, so reading the same target returns what you wrote.</li>
+<li><strong>Contours</strong> share one new outline element in a layer session or append to an existing element. FontGate writes each contour at <code>endPath()</code>. FontLab stages contours until the pen closes.</li>
+<li><strong>Coordinates</strong> are mapped through the inverse target matrix for FontGate layers and elements and through the inverse element transform for FontLab elements. FontLab layer writes use layer coordinates directly.</li>
 <li><strong>Identifiers</strong> raise <code>PenError</code>, because FontLab stores none.</li>
 <li><strong>History is opt-in.</strong> <code>notify="Draw"</code> requires an attached <code>flLayer</code>, initializes layer and glyph history before writing, and notifies once. A bare element with <code>notify</code> is refused. Nonempty writes to a direct automatic layer are refused, with or without <code>notify</code>.</li>
 <li><strong>Components:</strong> an <code>flLayer</code> gets a live component element. An element target raises <code>ComponentError</code>. Every FontGate target raises <code>ComponentError</code>, because FontGate components exist at glyph level only.</li>
