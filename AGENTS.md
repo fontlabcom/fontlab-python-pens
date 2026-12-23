@@ -47,10 +47,6 @@ Choose the next substantial useful feature or shared fix and carry its affected 
 - Python 3.11 syntax, type hints on public signatures, docstrings that say what
   and why, no `print`.
 
-## Owner workflow — 2026-11-10
-
-After each important round, reconcile current team work and integrate independently reviewed, verified changes into main using the repository's delivery gates. Preserve owner branches, indexes and unrelated work. Move only verified solved TODO items into cumulative CHANGELOG, update PLAN for remaining work, and continue the authorized backlog. Keep unverified native checks and owner-paused tasks open; this workflow does not authorize installation or bypass preservation gates.
-
 ## Verified integration rounds — 2026-11-10
 
 After each important independently reviewed round, recheck actual upstream
@@ -69,7 +65,7 @@ main-triggered Actions; a local tracking ref is not delivery proof.
 Move only evidenced solved tasks from future PLAN/TODO into cumulative
 CHANGELOG, retaining every unrelated entry and placing new progress first. Keep
 TODO flat and unchecked, update PLAN to remaining work, and continue the next
-authorized task. Unverified native, SDK, UI, history, artifact, adoption and
+authorized task. Owner pauses remain in force. Unverified native, SDK, UI, history, artifact, adoption and
 publication checks stay open. The workspace root remains non-Git. Preserve
 excluded repositories, recovery, licences and private data; this workflow does
 not authorize FontLab installation or native operations, resume Issue 123, or

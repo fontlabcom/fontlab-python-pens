@@ -4,16 +4,13 @@ this_file: README.md
 
 # fontlab-python-pens
 
-The fontTools Pen and PointPen protocol for FontLab 9, with no dependencies.
+Draw, measure, transform and reverse outlines in FontLab 9.1 or later without installing fontTools. FontLab Pens implements selected fontTools Pen and PointPen APIs with no runtime dependencies.
 
 Documentation: <https://code.fontlab.com/fontlab-python-pens/>
 
-For the selected APIs listed below, protocol-compatible callers use the same
-class names and calls as `fontTools.pens`, with parity tests comparing recordings.
-This package does not implement every fontTools pen API. Inside FontLab you do
-not have to install fontTools to draw, measure, transform or reverse outlines. The native pens for
-FontGate and `fontlab` layers import the native modules lazily, so
-`import fontlab_pens` works anywhere.
+Parity tests compare recordings for the supported APIs against fontTools.
+The native pens for FontGate and `fontlab` layers import their modules lazily,
+so you can also use `fontlab_pens` outside FontLab.
 
 ## Install
 
@@ -23,11 +20,9 @@ Install FontLab Pens from [PyPI](https://pypi.org/project/fontlab-python-pens/) 
 uv pip install fontlab-python-pens
 ```
 
-To use it inside FontLab 9, open `install.vfpy` from a checkout in FontLab
-(double-click it or drop it onto FontLab), then restart FontLab. The file is a
-short stub that hands the work to
-[fontlab-instamix](https://github.com/fontlabcom/fontlab-python-instamix); if
-instamix is not installed yet, the stub installs it from PyPI first. Instamix
+To use it inside FontLab 9.1 or later, open `install.vfpy` from a checkout in FontLab
+(double-click it or drop it onto FontLab), then restart FontLab. The installer uses
+[FontLab Instamix](https://github.com/fontlabcom/fontlab-python-instamix), which it can fetch from PyPI. Instamix
 installs the package into FontLab's own `site-packages` and records the install
 under the extension id `com.fontlab.pens`.
 
@@ -36,7 +31,7 @@ Python 3.11 or later. Runtime dependencies: none.
 ## Use
 
 The examples and Scripts require FontLab Fly (`fontlab-fly>=1.3.0`) with its `fly.pens`
-alias for this package and `fly.fl` for the native FontLab API. Install the
+alias for this package and `fly.fl` for the native FontLab API. Install
 Fly 1.3.0 or later as well; older Fly releases without `fly.pens` cannot run
 these examples. The Pens library itself retains zero runtime dependencies.
 

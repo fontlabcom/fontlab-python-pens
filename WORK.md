@@ -2,7 +2,14 @@
 this_file: WORK.md
 ---
 
-# Current state — 2026-11-24
+# Current state — 2026-12-23
+
+Three new tests reproduced an altered omitted field and two failed smart-corner
+restores with a simulated host. All pass after the setter fix. `./test.sh` passed
+before (903 tests, 95.37%) and after (906 tests, 95.38%) with a temporary uv
+cache. Ruff passed. Native and installer checks remain open. A strict build in a temporary copy passed all 36 documentation tests.
+
+## 2026-11-24
 
 The package suite passed all 903 tests on Python 3.11 at 95.37% coverage.
 `./publish.sh` dispatches `release.yml` for the release tag. The PyPI job uses

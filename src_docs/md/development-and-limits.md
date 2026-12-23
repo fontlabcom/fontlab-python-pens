@@ -4,6 +4,8 @@ this_file: src_docs/md/development-and-limits.md
 
 # Development and limits
 
+Compare drawing results with fontTools and check how native writes affect geometry and Undo in FontLab.
+
 ## Running the tests
 
 ```sh
@@ -26,4 +28,4 @@ This runs pytest on Python 3.11 through `uv`. fontTools is installed only for th
 
 ## Building this site
 
-The site source is `src_docs/mkdocs.yml` and Markdown under `src_docs/md`. `src_docs/build.sh` builds it with ProperDocs and the MaterialX theme into `docs/`. Every push to `main` rebuilds and qualifies the generated output.
+The site source is `src_docs/mkdocs.yml` and Markdown under `src_docs/md`. `src_docs/build.sh` builds it with ProperDocs and the `fly-january-remote` theme into `docs/`. Every push to `main` rebuilds and qualifies the generated output.

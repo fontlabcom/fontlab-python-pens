@@ -4,15 +4,15 @@ this_file: src_docs/md/installation.md
 
 # Installation
 
-FontLab Pens needs Python 3.11 or later and has no runtime dependencies.
+Install FontLab Pens in FontLab 9.1 or later to work with native layers and elements. You can also use the pure-Python pens independently with Python 3.11 or later.
 
-## Into FontLab 9
+## Into FontLab
 
 1. Download or clone [fontlab-python-pens](https://github.com/fontlabcom/fontlab-python-pens).
-1. Open `install.vfpy` in FontLab 9: double-click it or drop it onto the FontLab window.
+1. Open `install.vfpy` in FontLab by double-clicking it or dropping it onto the FontLab window.
 1. Restart FontLab.
 
-`install.vfpy` is a short stub that hands the work to [FontLab Instamix](https://fontlabcom.github.io/fontlab-python-instamix/). If Instamix is missing, the stub installs it from PyPI first. Instamix then installs the package into FontLab's own `site-packages` and records it under the extension id `com.fontlab.pens`.
+`install.vfpy` is a short stub that hands the work to [FontLab Instamix](https://fontlabcom.github.io/fontlab-python-instamix/). If Instamix is missing or outdated, the stub checks for a local wheel or source checkout before downloading from PyPI. Instamix then installs the package into FontLab's own `site-packages` and records it under the extension id `com.fontlab.pens`.
 
 The examples and Scripts also need FontLab Fly 1.3.0 or later, which provides the `fly.pens` and `fly.fl` aliases. Install Fly separately; older Fly releases without `fly.pens` cannot run them.
 

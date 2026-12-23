@@ -2,6 +2,10 @@
 this_file: CHANGELOG.md
 ---
 
+## 2026-12-23 — Smart-corner defaults
+
+- Check both defaults after writes and report failed restores. Added three regression cases, updated the guides and removed the unused private script and tracked installer cache.
+
 ## 2026-11-18 — Issue 271 installer source alignment
 
 The generated installer matches the reviewed Instamix 1.0.18 template: it requires

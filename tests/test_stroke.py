@@ -867,6 +867,32 @@ def test_set_smart_corner_parameters_when_host_stores_other_value_then_previous_
     assert font.writes[-1] == {"curvature": 0.67, "inktrap_len": 2.0}
 
 
+def test_set_smart_corner_parameters_when_omitted_field_changes_then_restore() -> None:
+    def clamp(value: dict[str, float]) -> dict[str, float]:
+        return {**value, "curvature": 0.1} if value["inktrap_len"] == 7 else value
+
+    font = package_type(clamp=clamp)()
+    before = smart_corner_parameters(font)
+    with pytest.raises(PenError, match="curvature"):
+        set_smart_corner_parameters(font, inktrap_len=7)
+    assert smart_corner_parameters(font) == before, "both fields must be restored"
+
+
+@pytest.mark.parametrize("raises", [True, False])
+def test_set_smart_corner_parameters_when_restore_fails_then_report(raises: bool) -> None:
+    def clamp(value: dict[str, float]) -> dict[str, float]:
+        if raises and value["inktrap_len"] == 2:
+            raise RuntimeError("restore refused")
+        return {**value, "inktrap_len": 5.0}
+
+    font = package_type(clamp=clamp)()
+    with pytest.raises(PenError, match="inktrap_len.*5.*restore") as caught:
+        set_smart_corner_parameters(font, inktrap_len=7)
+    if raises:
+        assert isinstance(caught.value.__cause__, RuntimeError), "keep the native cause"
+    assert len(font.writes) == 2, "attempt restoration only once"
+
+
 def test_smart_corner_parameters_when_old_structure_then_unsupported():
     font = package_type()()
     font._scp = SimpleNamespace(curvature=0.67)  # before 9.1.9813: no inktrap_len

@@ -4,7 +4,7 @@ this_file: src_docs/md/index.md
 
 # FontLab Pens
 
-FontLab Pens brings the fontTools Pen and PointPen protocol to FontLab 9. Code written against `fontTools.pens` uses the same class names and calls here, and the package has no runtime dependencies. You do not need fontTools inside FontLab to draw, measure, transform or reverse outlines.
+Draw, measure, transform and reverse outlines in FontLab 9.1 or later without installing fontTools. FontLab Pens implements selected fontTools Pen and PointPen APIs with no runtime dependencies.
 
 The pure-Python pens work anywhere. The native pens for FontGate (`fgLayer`, `fgShape`) and FontLab (`flLayer`, `flShape`) import the FontLab modules lazily, so `import fontlab_pens` succeeds outside FontLab too.
 
@@ -35,7 +35,7 @@ Parity tests send the same drawings to fontTools and to this package and compare
 
 ## Documentation map
 
-- [Installation](installation.md) — install into FontLab 9 or a Python environment.
+- [Installation](installation.md) — install into FontLab or a Python environment.
 - [Using pens](using-pens.md) — the pen protocol and the included modules.
 - [FontLab targets](fontlab-targets.md) — drawing into and reading from layers and elements.
 - [Strokes](strokes.md) — stroke plans and their upstream limits.

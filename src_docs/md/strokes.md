@@ -70,8 +70,9 @@ wrapped with `fl.flPackage(font)`, which in 9.1.9813 resolves to the same open
 font. `curvature` must be within 0 to 1 and `inktrap_len` must not be negative.
 FontLab itself stores any value, so these bounds are the package's own. Bools and
 non-numbers raise `TypeError`, other bad values `ValueError`, before any write;
-if FontLab stores something other than the request, the previous values are
-written back and `PenError` is raised. Both functions take `native=`, the
+if either stored value differs from the expected value, the setter tries to
+restore both defaults and raises `PenError`. If the error reports a failed
+restore, read both defaults again before editing further. Both functions take `native=`, the
 `fontlab` module or a namespace with `flPackage`, for wrappers and test doubles;
 it defaults to the FontLab module.
 
@@ -99,8 +100,8 @@ corners that already exist keep the values saved with them. Hosts without
 
 ## Upstream limits
 
-- Cap, proportion, contrast, rotation and remove-overlap controls, and full expansion, need the native `penParameters` / `expandStroke` API ([fl#8626](https://github.com/Fontlab/fl/issues/8626)). FontLab 9.1.9813 has it; older builds accept thickness, join and miter limit only.
-- `add_smart_corners` needs `flShape.addSmartCorners` / `addSmartCorner` (present in 9.1.9813; [fl#8628](https://github.com/Fontlab/fl/issues/8628)); older builds raise `UnsupportedStroke`.
+- Cap, proportion, contrast, rotation and remove-overlap controls, and full expansion, need the native `penParameters` / `expandStroke` API ([fl#8626](https://github.com/Fontlab/fl/issues/8626)). Without that API, only thickness, join and miter limit are available.
+- `add_smart_corners` needs `flShape.addSmartCorners` / `addSmartCorner` ([fl#8628](https://github.com/Fontlab/fl/issues/8628)). Missing support raises `UnsupportedStroke`.
 - Nib rotation survives VFJ save and reopen in 9.1.9813 ([fl#8627](https://github.com/Fontlab/fl/issues/8627)); Copy/Paste Style is untested.
 - Percentage rounding loses finer precision.
 - An expanded outline's saved `stroke.join` can disagree with the live value, so do not rely on join round-trips through VFJ ([fl#8654](https://github.com/Fontlab/fl/issues/8654), [fl#8630](https://github.com/Fontlab/fl/issues/8630)).

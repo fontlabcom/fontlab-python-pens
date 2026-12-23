@@ -440,7 +440,8 @@ def set_smart_corner_parameters(
     0..1 and ``inktrap_len`` must not be negative (FontLab itself stores any
     value). Bools and non-numbers raise ``TypeError``, non-finite or out-of-range
     numbers ``ValueError``, all before any write. If FontLab stores a different
-    value, the previous values are written back and ``PenError`` is raised.
+    value, the setter attempts to restore both defaults and raises ``PenError``.
+    The error reports if restoration fails.
 
     ``native`` is the ``fontlab`` module or a namespace with ``flPackage``
     (imported from FontLab when omitted), as for the pens.
@@ -459,15 +460,23 @@ def set_smart_corner_parameters(
     }
     if not request:
         return current
-    package.smartCornerParameters = {**current, **request}  # the binding accepts a dict
+    expected = {**current, **request}
+    package.smartCornerParameters = expected  # the binding accepts a dict
     stored = _read_corners(package)
     wrong = {
-        f: stored[f] for f, v in request.items() if not math.isclose(stored[f], v, abs_tol=1e-6)
+        f: stored[f] for f, v in expected.items() if not math.isclose(stored[f], v, abs_tol=1e-6)
     }
     if wrong:
-        package.smartCornerParameters = current  # put the previous values back
-        detail = ", ".join(f"{f} {request[f]} -> {v}" for f, v in wrong.items())
-        raise PenError(f"FontLab stored other smart-corner values: {detail}")
+        detail = ", ".join(f"{f} {expected[f]} -> {v}" for f, v in wrong.items())
+        message = f"FontLab stored other smart-corner values: {detail}"
+        try:
+            package.smartCornerParameters = current
+            restored = _read_corners(package)
+        except Exception as error:
+            raise PenError(f"{message}. Could not restore previous values") from error
+        if any(not math.isclose(restored[f], v, abs_tol=1e-6) for f, v in current.items()):
+            raise PenError(f"{message}. Failed to restore previous values: {restored}")
+        raise PenError(message)
     return stored
 
 

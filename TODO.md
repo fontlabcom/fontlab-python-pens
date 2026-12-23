@@ -2,22 +2,19 @@
 this_file: TODO.md
 ---
 
-- [ ] Issue 271: check independent review and pre-push hook results for `5e187c3`.
-- [ ] After admission, qualify macOS/Windows installation, actual provider versions, false-marker sibling staging, Script/Extension workflows and owner-file preservation across the consumer cohort.
-- [ ] Issue 254 (owner): run the App installer, restart FontLab and check the installed Pens version and `FONTGATE_NODE_TYPES` export.
-- [ ] After an authorized refresh of the two Fly stylesheet hashes and their provenance, rebuild the site and rerun the documentation tests.
-- [ ] Compare both readers with native data on every master and element, including transforms and components.
-- [ ] Write new and appended elements with both point pens on each master and compare read-back and saved/reopened geometry.
-- [ ] Verify notified Undo/Redo across glyphs and inspect unrelated glyphs for changes.
-- [ ] Verify first-contour publication and re-fetch failure behaviour before canonical adoption.
-- [ ] Issue 255: after D43 recovery and admission, qualify the 12 released Scripts with installed Fly/Pens, including demo geometry, history, save/reopen and read-only Measurements output.
-- [ ] After fontlab/fl#8654 and fontlab/fl#8630 are fixed, retest the expanded outline’s join live, after reopen and after Redo.
-- [ ] Retest scripted Undo against outline geometry after fontlab/fl#8665 is fixed.
-- [ ] Verify nib rotation through Copy/Paste Style by hand (fontlab/fl#8627).
-- [ ] Smoke-test smart-corner defaults from the installed release containing the v1.0.14 API.
-- [ ] Once fontlab/fl#8628 documents the behaviour, decide whether setting defaults should update existing builders or other masters.
-- [ ] Reproduce a raising restore and a silent restore mismatch in `set_smart_corner_parameters` before deciding how to report those failures.
-- [ ] Qualify the service-layer experiment on the exact admitted native cohort and owned fixture, including lifetime, flags5 persistence, preservation, dependencies, history, UI and retirement. Verify ordinary and canonical adoption separately.
-- [ ] Review the real-mask association, flags13 and original bodies, then measure the complete request at transaction and actual-client boundaries.
-- [ ] Complete the remaining history, dependency, UI and retirement source contracts. Revisit the native fast path when a layer- or element-bound pen exists.
-- [ ] After separate admission, qualify Proteus master and Fontlab/Proteus#12 on matching source/provider/SDK builds for package-close, direct-quit and exit code 0.
+- [ ] After approval, test macOS and Windows installs, provider versions, false-marker sibling staging, Scripts, Extensions and preservation of user files.
+- [ ] Issue 254 (owner) — Run the App installer, restart FontLab and check Pens ≥1.0.0 and the `FONTGATE_NODE_TYPES` export.
+- [ ] Compare both readers against native data for every master and element, including transforms and components.
+- [ ] Use both point pens to create and append to elements on every master. Compare geometry immediately and after reopening.
+- [ ] Check Undo and Redo after notified writes across glyphs. Check unrelated glyphs for changed geometry or timestamps.
+- [ ] Check first-contour publication and partial writes after failed re-fetches before canonical adoption.
+- [ ] Issue 255 — After D43 recovery and approval, run all 12 released Scripts with installed Fly and Pens. Check geometry, Undo, Redo, reopening and read-only Measurements output.
+- [ ] After fontlab/fl#8654 and fontlab/fl#8630 fixes, compare expanded joins live, after reopening and after Redo.
+- [ ] After the fontlab/fl#8665 fix, check that scripted Undo restores outlines.
+- [ ] Check nib rotation with Copy/Paste Style by hand (fontlab/fl#8627).
+- [ ] Test smart-corner defaults in an installed release with the v1.0.14 API.
+- [ ] Once fontlab/fl#8628 clarifies the contract, decide whether defaults should affect existing builders or other masters.
+- [ ] After approval, test service layers on the matching native build and fixture. Check lifetime, flags5 persistence, preservation, dependencies, history, UI and retirement. Verify ordinary and canonical adoption separately.
+- [ ] Review real-mask association, flags13 and original bodies. Measure the full request at both the transaction and client boundaries.
+- [ ] Finish source checks for history, dependencies, UI and retirement. Recheck the fast path when a native pen can bind to a layer or element.
+- [ ] After separate approval, test Proteus master and Fontlab/Proteus#12 on matching source, provider and SDK builds. Check package close, direct quit and exit code 0.

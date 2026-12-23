@@ -12,13 +12,8 @@ Prioritise the next reproduced reader, writer or Scripts defect. Fix the affecte
 
 ## Installer and release
 
-- **Issue 271.** Check the independent installer review and pre-push hook results for released revision `5e187c3`.
 - **Installed cohort.** After admission, verify the released installer on macOS and Windows. Check provider versions, false-marker sibling staging, Script/Extension installation and owner-file preservation across the consumer cohort.
 - **Issue 254 (owner).** Run the App installer (App revision `5cac0d6` or later). After the owner restarts FontLab, confirm the installed Pens satisfies the App floor of 1.0.0 and exports `FONTGATE_NODE_TYPES`.
-
-## Documentation
-
-The 0.2.1 release changes `fly-tokens.css` and `fly.css`. After the owner authorizes a provenance refresh, verify both stylesheets against the locked wheel and update the asset records. Rebuild the installation page with `sh src_docs/build.sh` and rerun the documentation suite.
 
 ## Native Pens and Scripts
 
@@ -26,7 +21,7 @@ The 0.2.1 release changes `fly-tokens.css` and `fly.css`. After the owner author
 - Check application Undo/Redo across several glyphs after notified writes, including geometry and timestamps on unrelated glyphs. Exercise first-contour publication and re-fetch failures and inspect partial writes before canonical adoption.
 - **Issue 255.** After D43 recovery and admission, run the 12 released Scripts with matching installed Fly (at least 1.3) and Pens in the same interpreter. For Recording, Transform and Stroke Plan, check geometry on each target master, one-step Undo/Redo and save/reopen. Check that Measurements prints bounds and signed area while preserving the layer.
 - **Strokes.** After upstream fixes for fontlab/fl#8654 and fontlab/fl#8630, compare the expanded outline’s join live, after reopen and after Redo. Use application Undo until a fixed fontlab/fl#8665 passes an outline comparison for scripted Undo. Verify nib rotation through Copy/Paste Style by hand (fontlab/fl#8627).
-- **Smart corners.** Smoke-test the getter and setter from the installed release containing the v1.0.14 API. Once fontlab/fl#8628 documents the contract, decide whether existing builders and other masters should change. For the parked rollback case, reproduce a restore that raises and one that silently stores a wrong value before deciding how to report each failure.
+- **Smart corners.** Smoke-test the getter and setter from the installed release containing the v1.0.14 API. Once fontlab/fl#8628 documents the contract, decide whether existing builders and other masters should change.
 
 ## Service-layer experiment and shutdown
 
