@@ -2,6 +2,17 @@
 this_file: CHANGELOG.md
 ---
 
+## 1.0.23 — 2026-12-24
+
+- Rewrote the agent guide and cleaned TODO and PLAN to the open work.
+- Moved the entries that had already shipped from "Unreleased" to "Through 1.0.20".
+- Confirmed that the 1.0.21 release is on GitHub and PyPI and that the SHA-256 digests of the two distributions match. Removed that open task.
+- Dropped the hook result for the 1.0.19 revision (later releases passed their CI) and the Fly 0.2.1 stylesheet hashes (the site now uses the remote 0.4.0 theme). The documentation workflow passed for 1.0.21.
+
+## 1.0.22 — 2026-12-23
+
+- Rebuilt the generated site.
+
 ## 1.0.21 — 2026-12-23
 
 - The installer now updates Instamix to 1.0.21 or later, which never deletes the user’s own links or folders.
@@ -23,7 +34,7 @@ conflict preflight support, selects compatible local wheels and reports complete
 work before an installation failure. Exact reviewed-template byte parity and import-sentinel/wheel-order smoke checks pass. Existing focused installer tests pass (exit 0, 0.63 seconds).
 Consumer integration, released archives and native execution remain separate checks.
 
-## Unreleased
+## Through 1.0.20 — 2026-12-14
 
 - The documentation now uses fly-january 0.4.0 or later (remote theme assets).
 - The documentation theme now requires fly-january 0.3.0 or later.
