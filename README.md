@@ -222,12 +222,12 @@ PATH="$PWD/.docs-venv/bin:$PATH" sh src_docs/build.sh
 
 ### Publish a release
 
-With Git, `uv`, authenticated `gh` and `curl` available, run `./publish.sh`
-from the branch you intend to release. It runs `./release.sh` to commit pending
-changes, tag, push and build, then dispatches
-`.github/workflows/release.yml`. The workflow builds the wheel and source archive
-from the tag, attaches both to the GitHub release and uploads them to PyPI using
-Trusted Publishing. The script waits for the workflow and checks the version on PyPI.
+Run `./release.py` from the branch you intend to release. It commits pending changes,
+untracked files included, tags the next version, builds it and pushes the branch and the
+tag. Every pushed `vX.Y.Z` tag starts `.github/workflows/release.yml`, which builds from
+the tag, attaches the files to the GitHub release and uploads the wheel and the source
+archive to PyPI through Trusted Publishing. `./publish.py` does the same, then waits for
+the workflow and checks PyPI; it needs an authenticated GitHub CLI.
 
 ## Licence
 

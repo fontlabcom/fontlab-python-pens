@@ -1,24 +1,56 @@
 # this_file: .github/workflows/ci.yml
+# Lint, and tests on every supported Python. Tests that need macOS are skipped here;
+# they run on macOS arm64 with Python 3.11, like FontLab, before every push.
+# test.sh sets the 80 % coverage limit.
 name: CI
 on:
   push:
     branches: [main]
+    paths-ignore: ['docs/**']
   pull_request:
     branches: [main]
+  workflow_dispatch:
+  workflow_call:  # release.yml tests the tag before it publishes
+    inputs:
+      ref:
+        type: string
+        required: true
 permissions:
   contents: read
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
-  test:
+  lint:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+      - run: uvx ruff check --isolated --select E9,F63,F7,F82 --exclude generated,docs .
+  test:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.11', '3.12', '3.13', '3.14']
     env:
       QT_QPA_PLATFORM: offscreen
+      UV_PYTHON: ${{ matrix.python }}
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
-      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          version: '0.13.7'
-          python-version: '3.11'
+          ref: ${{ inputs.ref }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
           enable-cache: false
-      - name: Tests and 80% coverage gate
-        run: ./test.sh
+      - run: ./test.sh

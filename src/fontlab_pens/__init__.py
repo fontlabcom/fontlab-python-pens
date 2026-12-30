@@ -93,10 +93,13 @@ from fontlab_pens.transform import (
     TransformPointPen,
 )
 
-try:
-    __version__ = version("fontlab-python-pens")
-except PackageNotFoundError:  # running from a source tree without metadata
-    __version__ = "0.1.0"
+try:  # written by hatch-vcs at build time; a plain checkout has none
+    from .__version__ import __version__
+except ImportError:
+    try:
+        __version__ = version("fontlab-python-pens")
+    except PackageNotFoundError:  # running from a source tree without metadata
+        __version__ = "0.1.0"
 
 __all__ = [
     "FONTGATE_NODE_TYPES",
